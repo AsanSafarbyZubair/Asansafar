@@ -1,0 +1,60 @@
+export const STRINGS = {
+  en: {
+    langToggle: "Roman Urdu",
+    welcomePashto: "Pa khair raghli",
+    taglinePashto: "Safar Mu Pa Khair Sha",
+    poweredBy: "Powered by ZUBEX",
+    signIn: "Sign In",
+    createAccount: "Create Account",
+    passenger: "Passenger",
+    driver: "Driver",
+    searchSeats: "Search Seats",
+    searchTaxi: "Search Taxi",
+    from: "From",
+    to: "To",
+    date: "Date",
+    passengers: "Passengers",
+    reserveSeats: "Hold & Reserve Seats",
+    boardingPass: "Boarding Pass",
+    wallet: "Wallet",
+    pendingApproval: "Pending Approval",
+    accountRejected: "Account Rejected",
+    femaleSeatWarning: "Female-only seat: eligible for female passengers per Admin rules.",
+    holdWarning: "Seat hold expires in 5 minutes. Complete booking before timer ends.",
+    cashLimitBlocked: "Cash ride limit reached. Settle commission below Rs. 700 to post rides or take cash bookings.",
+    qrInvalidOwner: "Verification failed: this pass belongs to another driver.",
+    qrAlreadyBoarded: "Duplicate scan blocked: passenger already boarded.",
+    paymentNotApproved: "Payment pending Admin approval before boarding."
+  },
+  ur_latn: {
+    langToggle: "English",
+    welcomePashto: "Pa khair raghli",
+    taglinePashto: "Safar Mu Pa Khair Sha",
+    poweredBy: "Powered by ZUBEX",
+    signIn: "Login Karein",
+    createAccount: "Account Banayein",
+    passenger: "Musafir",
+    driver: "Driver",
+    searchSeats: "Seats Talash Karein",
+    searchTaxi: "Taxi Talash Karein",
+    from: "Kahan Se",
+    to: "Kahan Tak",
+    date: "Tareekh",
+    passengers: "Musafir",
+    reserveSeats: "Seat Hold Aur Book Karein",
+    boardingPass: "Boarding Pass",
+    wallet: "Wallet",
+    pendingApproval: "Admin Manzoori Ka Intezar",
+    accountRejected: "Account Mustarad",
+    femaleSeatWarning: "Yeh seat sirf khawateen ke liye hai (Admin rules ke mutabiq).",
+    holdWarning: "Seat hold 5 minute mein khatam ho jayega. Waqt se pehle booking mukammal karein.",
+    cashLimitBlocked: "Cash ride limit poori ho gayi. Rs. 700 se kam commission rehne par hi nayi ride ya cash booking mumkin hai.",
+    qrInvalidOwner: "Tasdeeq nakam: yeh pass kisi aur driver ka hai.",
+    qrAlreadyBoarded: "Dobara scan block: musafir pehle hi board ho chuka hai.",
+    paymentNotApproved: "Boarding se pehle Admin payment manzoori zaroori hai."
+  }
+};
+
+export function t(lang, key) {
+  return (STRINGS[lang] && STRINGS[lang][key]) || STRINGS.en[key] || key;
+}
