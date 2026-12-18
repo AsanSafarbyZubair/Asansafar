@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AsanSafar — Powered by ZUBEX</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@600;700&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./css/tokens.css" />
+  <link rel="stylesheet" href="./css/app.css" />
+</head>
+<body>
+  <div id="splash" class="splash">
+    <div class="pashto-display" style="font-size:2.2rem;">په خیر راغلئ</div>
+    <div style="font-size:1.4rem;font-weight:800;letter-spacing:0.04em;">AsanSafar</div>
+    <div style="font-size:0.82rem;opacity:0.8;">Safar Mu Pa Khair Sha · Powered by ZUBEX</div>
+  </div>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div>
+        <div style="font-weight:800;font-size:1.05rem;">AsanSafar</div>
+        <div style="font-size:0.72rem;color:var(--muted);">Powered by ZUBEX</div>
+      </div>
+      <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+        <button id="btn-lang" class="btn" type="button">Roman Urdu</button>
+        <button id="btn-theme" class="btn" type="button">Dark</button>
+        <a href="./admin.html" class="btn" style="text-decoration:none;">Admin</a>
+        <button id="btn-logout" class="btn hidden" type="button">Logout</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section id="auth-view" class="card">
+      <div style="display:flex;gap:8px;margin-bottom:14px;">
+        <button id="tab-login" class="btn btn-primary" type="button">Sign In</button>
+        <button id="tab-reg-p" class="btn" type="button">Passenger Sign Up</button>
+        <button id="tab-reg-d" class="btn" type="button">Driver Sign Up</button>
+      </div>
+
+      <form id="form-login" class="grid-2">
+        <div class="field"><label>Phone or Email</label><input name="phone" required placeholder="03001234567" /></div>
+        <div class="field"><label>Password</label><input name="password" type="password" required /></div>
+        <div style="grid-column:1/-1;display:flex;gap:8px;">
+          <button class="btn btn-primary" type="submit">Sign In</button>
+        </div>
+      </form>
+
+      <form id="form-reg-p" class="grid-2 hidden">
+        <div class="field"><label>Full Name</label><input name="name" required /></div>
+        <div class="field"><label>Phone</label><input name="phone" required placeholder="03001234567" /></div>
+        <div class="field"><label>City</label><select name="cityId" class="city-select"></select></div>
+        <div class="field"><label>Password</label><input name="password" type="password" required minlength="6" /></div>
+        <div style="grid-column:1/-1;"><button class="btn btn-primary" type="submit">Create Passenger Account</button></div>
+      </form>
+
+      <form id="form-reg-d" class="grid-2 hidden">
+        <div class="field"><label>Full Name</label><input name="name" required /></div>
+        <div class="field"><label>CNIC</label><input name="cnic" required placeholder="15101-1234567-1" /></div>
+        <div class="field"><label>Phone</label><input name="phone" required /></div>
+        <div class="field"><label>City</label><select name="cityId" class="city-select"></select></div>
+        <div class="field"><label>Payout Account (JazzCash/Bank)</label><input name="payoutAccount" required /></div>
+        <div class="field"><label>Vehicle Type</label><select name="vehicleTypeId" class="vehicle-select"></select></div>
+        <div class="field"><label>Car / Model</label><input name="carName" placeholder="Toyota Hiace" /></div>
+        <div class="field"><label>Plate Number</label><input name="plateNumber" required placeholder="BNR-123" /></div>
+        <div class="field"><label>Password</label><input name="password" type="password" required minlength="6" /></div>
+        <div class="field"><label>CNIC Front</label><input name="cnicFront" type="file" accept="image/*,application/pdf" required /></div>
+        <div class="field"><label>CNIC Back</label><input name="cnicBack" type="file" accept="image/*,application/pdf" required /></div>
+        <div class="field"><label>License Front</label><input name="licFront" type="file" accept="image/*,application/pdf" required /></div>
+        <div class="field"><label>License Back</label><input name="licBack" type="file" accept="image/*,application/pdf" required /></div>
+        <div style="grid-column:1/-1;"><button class="btn btn-primary" type="submit">Submit Driver KYC</button></div>
+      </form>
+    </section>
+
+    <section id="status-banner" class="card hidden"></section>
+
+    <section id="app-view" class="hidden">
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+          <div>
+            <div id="user-greeting" style="font-weight:800;font-size:1.05rem;"></div>
+            <div id="user-meta" style="font-size:0.8rem;color:var(--muted);"></div>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button class="btn nav-tab" data-view="search" type="button">Search Rides</button>
+            <button class="btn nav-tab" data-view="bookings" type="button">My Bookings</button>
+            <button class="btn nav-tab driver-only hidden" data-view="driver" type="button">Driver Console</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="view-search" class="card">
+        <form id="form-search" class="grid-4" style="margin-bottom:14px;">
+          <div class="field"><label>From</label><select name="fromCityId" class="city-select"></select></div>
+          <div class="field"><label>To</label><select name="toCityId" class="city-select"></select></div>
+          <div class="field"><label>Date</label><input name="date" type="date" /></div>
+          <div class="field" style="display:flex;align-items:flex-end;"><button class="btn btn-primary" style="width:100%;" type="submit">Search Seats</button></div>
+        </form>
+        <div id="rides-list"></div>
+        <div id="seat-picker-box" class="hidden" style="margin-top:16px;">
+          <div id="seat-map-container"></div>
+          <div class="grid-2" style="margin-top:12px;">
+            <div class="field">
+              <label>Payment Method</label>
+              <select id="pay-method">
+                <option value="CASH">Cash (Pay Driver)</option>
+                <option value="BANK_TRANSFER">Bank Transfer (Upload Proof)</option>
+              </select>
+            </div>
+            <div class="field"><label>Bank Ref No (if transfer)</label><input id="pay-ref" /></div>
+            <div class="field"><label>Payment Proof (if transfer)</label><input id="pay-proof" type="file" accept="image/*,application/pdf" /></div>
+          </div>
+          <div style="margin-top:12px;display:flex;gap:8px;">
+            <button id="btn-hold-seats" class="btn btn-navy" type="button">Hold Selected Seats (5 min)</button>
+            <button id="btn-confirm-booking" class="btn btn-primary" type="button">Confirm Booking</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="view-bookings" class="card hidden">
+        <div id="bookings-list"></div>
+      </div>
+
+      <div id="view-driver" class="card hidden">
+        <div id="driver-wallet-box" style="margin-bottom:14px;"></div>
+        <form id="form-post-ride" class="grid-4" style="margin-bottom:16px;">
+          <div class="field"><label>From</label><select name="fromCityId" class="city-select"></select></div>
+          <div class="field"><label>To</label><select name="toCityId" class="city-select"></select></div>
+          <div class="field"><label>Pickup Point</label><input name="pickupPoint" required placeholder="Main Adda" /></div>
+          <div class="field"><label>Departure</label><input name="departureAt" type="datetime-local" required /></div>
+          <div class="field"><label>Seats</label><input name="availableSeats" type="number" value="12" min="1" max="50" required /></div>
+          <div class="field"><label>Fare / Seat (Rs.)</label><input name="farePerSeat" type="number" value="800" min="50" required /></div>
+          <div class="field" style="grid-column:span 2;display:flex;align-items:flex-end;">
+            <button class="btn btn-primary" style="width:100%;" type="submit">Publish Seat Ride</button>
+          </div>
+        </form>
+
+        <form id="form-commission" class="grid-4" style="margin-bottom:16px;">
+          <div class="field"><label>Settle Amount (Rs.)</label><input name="amount" type="number" min="1" required /></div>
+          <div class="field"><label>Ref No</label><input name="refNo" required /></div>
+          <div class="field"><label>Receipt Proof</label><input name="proofFile" type="file" accept="image/*,application/pdf" required /></div>
+          <div class="field" style="display:flex;align-items:flex-end;"><button class="btn btn-navy" style="width:100%;" type="submit">Submit Commission</button></div>
+        </form>
+
+        <div class="grid-2">
+          <div class="field"><label>Verify Boarding Ref</label><input id="qr-ref-input" placeholder="RQ-XXXXXX" /></div>
+          <div class="field" style="display:flex;align-items:flex-end;"><button id="btn-verify-qr" class="btn btn-primary" type="button">Mark Boarded</button></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,91 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() { return request.auth != null; }
+    function uid() { return request.auth.uid; }
+    function userDoc() { return get(/databases/$(database)/documents/users/$(uid())).data; }
+    function role() { return signedIn() && exists(/databases/$(database)/documents/users/$(uid())) ? userDoc().role : ""; }
+    function isAdmin() { return role() in ["super_admin", "admin"]; }
+    function isStaff() { return role() == "staff"; }
+    function isOps() { return isAdmin() || isStaff(); }
+    function isApproved() { return signedIn() && userDoc().status == "approved"; }
+
+    match /config/{docId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    match /cities/{cityId} {
+      allow read: if true;
+      allow write: if isOps();
+    }
+
+    match /users/{userId} {
+      allow create: if signedIn() && uid() == userId;
+      allow read: if signedIn() && (uid() == userId || isOps());
+      allow update: if isAdmin()
+        || (isStaff() && resource.data.role in ["passenger", "driver"])
+        || (signedIn() && uid() == userId && !request.resource.data.diff(resource.data).affectedKeys().hasAny(["role", "status", "outstandingCommission", "completedCashRides", "accountRestricted", "commissionRateOverride"]));
+      allow delete: if role() == "super_admin";
+    }
+
+    match /rides/{rideId} {
+      allow read: if true;
+      allow create: if isApproved() && role() == "driver" && request.resource.data.driverUid == uid();
+      allow update: if isOps() || (signedIn() && resource.data.driverUid == uid()) || signedIn();
+      allow delete: if isAdmin() || (signedIn() && resource.data.driverUid == uid());
+    }
+
+    match /seatHolds/{holdId} {
+      allow read: if signedIn();
+      allow create: if isApproved() && request.resource.data.passengerUid == uid();
+      allow update: if signedIn() && (resource.data.passengerUid == uid() || isOps());
+      allow delete: if isOps();
+    }
+
+    match /bookings/{bookingId} {
+      allow read: if signedIn() && (resource.data.passengerUid == uid() || resource.data.driverUid == uid() || isOps());
+      allow create: if isApproved() && request.resource.data.passengerUid == uid();
+      allow update: if isOps()
+        || (signedIn() && resource.data.driverUid == uid() && request.resource.data.diff(resource.data).affectedKeys().hasOnly(["boardingStatus", "boardingVerifiedBy", "boardingMethod", "boardingVerifiedAt"]))
+        || (signedIn() && resource.data.passengerUid == uid() && request.resource.data.diff(resource.data).affectedKeys().hasOnly(["ratingByPassenger", "ratingNote"]));
+      allow delete: if isAdmin();
+    }
+
+    match /deals/{dealId} {
+      allow read: if signedIn() && (resource.data.passengerUid == uid() || resource.data.driverUid == uid() || role() == "driver" || isOps());
+      allow create: if isApproved() && request.resource.data.passengerUid == uid();
+      allow update: if isOps() || (signedIn() && (resource.data.passengerUid == uid() || resource.data.driverUid == uid() || role() == "driver"));
+      allow delete: if isAdmin();
+    }
+
+    match /commissionPayments/{payId} {
+      allow read: if signedIn() && (resource.data.driverUid == uid() || isOps());
+      allow create: if isApproved() && role() == "driver" && request.resource.data.driverUid == uid();
+      allow update: if isOps();
+      allow delete: if isAdmin();
+    }
+
+    match /ledgerEntries/{entryId} {
+      allow read: if signedIn() && (resource.data.driverUid == uid() || isOps());
+      allow create: if signedIn();
+      allow update, delete: if false;
+    }
+
+    match /notifications/{noteId} {
+      allow read: if true;
+      allow write: if isOps();
+    }
+
+    match /passwordResetRequests/{reqId} {
+      allow create: if true;
+      allow read, update, delete: if isOps();
+    }
+
+    match /auditLogs/{logId} {
+      allow read: if isAdmin();
+      allow create: if signedIn();
+      allow update, delete: if false;
+    }
+  }
+}

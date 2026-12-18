@@ -1,0 +1,55 @@
+:root[data-theme="light"] {
+  --bg: #f8f6f4;
+  --surface: #ffffff;
+  --surface-alt: #f1efec;
+  --text: #162032;
+  --muted: #5a6577;
+  --border: #dfd9d2;
+  --primary: #7c2d36;
+  --primary-hover: #64222a;
+  --navy: #122038;
+  --shadow: 0 8px 24px rgba(18, 32, 56, 0.06);
+}
+
+:root[data-theme="dark"] {
+  --bg: #0c1524;
+  --surface: #122038;
+  --surface-alt: #182946;
+  --text: #f4f6f9;
+  --muted: #a6b4c8;
+  --border: #263959;
+  --primary: #9e3d49;
+  --primary-hover: #b34855;
+  --navy: #09101c;
+  --shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+}
+
+:root {
+  --female-seat: #ec4899;
+  --female-seat-bg: #fdf2f8;
+  --hold-seat: #d97706;
+  --booked-seat: #64748b;
+  --open-seat: #e7dfd6;
+  --ok: #15803d;
+  --err: #b91c1c;
+  --radius: 12px;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: "Plus Jakarta Sans", -apple-system, sans-serif;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+}
+
+.pashto-display {
+  font-family: "Noto Naskh Arabic", serif;
+  direction: rtl;
+  font-weight: 700;
+}

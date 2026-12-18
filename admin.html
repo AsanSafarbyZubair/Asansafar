@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AsanSafar Admin — ZUBEX</title>
+  <link rel="stylesheet" href="./css/tokens.css" />
+  <link rel="stylesheet" href="./css/app.css" />
+  <link rel="stylesheet" href="./css/admin.css" />
+</head>
+<body>
+  <div id="admin-login" class="container" style="max-width:420px;margin-top:60px;">
+    <div class="card">
+      <h2 style="margin-bottom:10px;">AsanSafar Ops Login</h2>
+      <form id="form-admin-login" class="grid-2">
+        <div class="field" style="grid-column:1/-1;"><label>Email</label><input name="email" type="email" required /></div>
+        <div class="field" style="grid-column:1/-1;"><label>Password</label><input name="password" type="password" required /></div>
+        <div class="field" style="grid-column:1/-1;"><button class="btn btn-primary" style="width:100%;" type="submit">Sign In</button></div>
+      </form>
+    </div>
+  </div>
+
+  <div id="admin-shell" class="admin-layout hidden">
+    <aside class="admin-side">
+      <div style="font-weight:800;font-size:1.1rem;margin-bottom:10px;">ZUBEX OPS</div>
+      <button class="admin-nav active" data-sec="users" type="button">Users & KYC</button>
+      <button class="admin-nav" data-sec="commissions" type="button">Commissions</button>
+      <button class="admin-nav" data-sec="cities" type="button">KPK Cities</button>
+      <button class="admin-nav" data-sec="audits" type="button">Audit Logs</button>
+      <a href="./index.html" class="admin-nav" style="text-decoration:none;margin-top:auto;">Back to App</a>
+    </aside>
+    <main class="admin-main">
+      <div id="sec-users" class="card table-wrap"><table><thead><tr><th>Name</th><th>Role</th><th>Phone</th><th>Status</th><th>Action</th></tr></thead><tbody id="tbl-users"></tbody></table></div>
+      <div id="sec-commissions" class="card table-wrap hidden"><table><thead><tr><th>Driver</th><th>Amount</th><th>Ref</th><th>Status</th><th>Action</th></tr></thead><tbody id="tbl-comm"></tbody></table></div>
+      <div id="sec-cities" class="card">
+        <button id="btn-seed-cities" class="btn btn-primary" type="button" style="margin-bottom:12px;">Seed KPK Cities</button>
+        <div class="table-wrap"><table><thead><tr><th>City</th><th>District</th><th>Active</th><th>Action</th></tr></thead><tbody id="tbl-cities"></tbody></table></div>
+      </div>
+      <div id="sec-audits" class="card table-wrap hidden"><table><thead><tr><th>Action</th><th>Actor</th><th>Target</th></tr></thead><tbody id="tbl-audits"></tbody></table></div>
+    </main>
+  </div>
+
+  <script type="module" src="./js/admin.js"></script>
+</body>
+</html>
